@@ -1,0 +1,42 @@
+algo: amp
+motion_file: data/dance1_subject1_beyondmimic.npz
+device: cpu
+num_envs: 1
+episode_length_s: 10.0
+
+actor_critic:
+  actor_hidden_dims: [512, 256, 128]
+  critic_hidden_dims: [512, 256, 128]
+  activation: elu
+  init_noise_std: 1.0
+
+amp_model:
+  actor_hidden_dims: [512, 256, 128]
+  critic_hidden_dims: [512, 256, 128]
+  activation: elu
+  init_noise_std: 1.0
+  disc_hidden_dims: [1024, 512]
+  disc_obs_dim: 146
+
+ppo:
+  n_steps: 24
+  n_epochs: 5
+  mini_batch_size: 256
+  lr: 1.0e-4
+  clip_param: 0.2
+  value_loss_coef: 1.0
+  entropy_coef: 1.0e-3
+  max_grad_norm: 1.0
+  use_clipped_value_loss: true
+  normalize_obs: true
+  gamma: 0.99
+  lam: 0.95
+  disc_lr: 1.0e-4
+  disc_epochs: 1
+  disc_mini_batch_size: 64
+  grad_pen_coef: 5.0
+  task_rew_coef: 0.5
+  style_rew_coef: 0.5
+
+train:
+  iterations: 1000
